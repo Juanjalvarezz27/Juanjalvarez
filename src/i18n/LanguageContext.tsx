@@ -45,6 +45,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
+  // Sincroniza el atributo lang del documento HTML tras cambios de idioma
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   const t = lang === 'es' ? es : en;
 
   return (

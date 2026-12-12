@@ -594,6 +594,24 @@ export const en = {
     footer_new: {
       copyright: "© 2026 Juan Álvarez · Trujillo, Venezuela"
     },
+    hero_section: {
+      role_location: "Full-stack engineer · Trujillo, VE",
+      available_badge: "Available for projects",
+      headline_line1: "Real systems.",
+      headline_line2: "Autonomous",
+      headline_line3: "businesses.",
+      subtitle: "I engineer custom management software, high-conversion websites, and automations that give you back operational control of your business.",
+      cta_start: "Start a project",
+      cta_projects: "View projects",
+      whatsapp_msg: "Hi Juan, I saw your portfolio and would like to quote a project.",
+      skip_to_content: "Skip to main content",
+      scene_3d: {
+        orders: "Orders",
+        reports: "Reports",
+        running: "Running",
+        auto: "Automated"
+      }
+    },
     footer_text: "Juan Álvarez • Full-Stack Engineer & Tech Solutions • Trujillo, Venezuela"
   }
 };

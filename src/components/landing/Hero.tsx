@@ -5,6 +5,8 @@ import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import { motion, useReducedMotion } from 'motion/react';
 import { Container, Button, MotionPill } from '../ui';
+import { useLanguage } from '../../i18n/LanguageContext';
+import { getWhatsAppUrl } from '../../config/site';
 import HeroVisual from './HeroVisual';
 
 // Carga diferida en cliente del elemento 3D isométrico sin SSR
@@ -12,6 +14,8 @@ const HeroSystem3D = dynamic(() => import('./HeroSystem3D'), { ssr: false });
 
 // Sección Hero cinematográfica con titular editorial en 3 líneas, degradado cromático y objeto 3D
 export default function Hero() {
+  const { t } = useLanguage();
+  const hs = t.single_page.hero_section;
   const shouldReduceMotion = useReducedMotion();
 
   // Curva de animación suave sin máscaras ni recorte de glifos
@@ -57,13 +61,13 @@ export default function Hero() {
               className="inline-flex flex-col xs:flex-row items-center justify-center xl:justify-start gap-2.5 font-mono text-label text-ink mb-5 text-center"
             >
               <span className="font-semibold uppercase tracking-[0.08em]">
-                Ingeniero full-stack · Trujillo, VE
+                {hs.role_location}
               </span>
               <span className="hidden xs:inline text-line">•</span>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface/80 border border-line">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span className="text-[11px] font-semibold text-ink-soft uppercase tracking-wider">
-                  Disponible para proyectos
+                  {hs.available_badge}
                 </span>
               </span>
             </motion.div>
@@ -76,7 +80,7 @@ export default function Hero() {
                 {...lineTransition(0)}
                 className="w-full flex items-center justify-center xl:justify-start text-ink whitespace-normal sm:whitespace-nowrap"
               >
-                Sistemas reales.
+                {hs.headline_line1}
               </motion.div>
 
               {/* Línea 2: muted-strong (#77777C) con MotionPill en línea */}
@@ -84,7 +88,7 @@ export default function Hero() {
                 {...lineTransition(0.1)}
                 className="w-full flex items-center justify-center xl:justify-start text-muted-strong whitespace-nowrap mt-[0.05em]"
               >
-                <span>Negocios</span>
+                <span>{hs.headline_line2}</span>
                 <span 
                   className="inline-flex align-middle ml-[0.25em] rounded-full overflow-hidden shrink-0 shadow-xs"
                   style={{
@@ -120,7 +124,7 @@ export default function Hero() {
                   />
                 </span>
                 <span className="hero-gradient-text">
-                  autónomos.
+                  {hs.headline_line3}
                 </span>
               </motion.div>
 
@@ -138,7 +142,7 @@ export default function Hero() {
               transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
               className="text-body-lg text-ink-soft max-w-[500px] font-normal leading-relaxed text-center xl:text-left mt-2 mb-7 mx-auto xl:mx-0"
             >
-              Desarrollo software de gestión a medida, plataformas web de alta conversión y automatizaciones que te devuelven el control operativo de tu negocio.
+              {hs.subtitle}
             </motion.p>
 
             {/* Fila de llamadas a la acción (CTAs): apiladas en <480px, horizontales desde 480px */}
@@ -149,19 +153,19 @@ export default function Hero() {
               className="flex flex-col xs:flex-row items-stretch xs:items-center justify-center xl:justify-start gap-3 w-full xs:w-auto mx-auto xl:mx-0"
             >
               <a 
-                href="https://wa.me/584129164371?text=Hola%20Juan,%20vi%20tu%20portafolio%20y%20quiero%20cotizar%20un%20proyecto."
+                href={getWhatsAppUrl(hs.whatsapp_msg)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full xs:w-auto"
               >
                 <Button variant="primary" className="w-full xs:w-auto justify-center">
-                  Iniciar proyecto
+                  {hs.cta_start}
                 </Button>
               </a>
 
               <a href="#proyectos" className="w-full xs:w-auto">
                 <Button variant="outline" className="w-full xs:w-auto justify-center">
-                  Ver proyectos
+                  {hs.cta_projects}
                 </Button>
               </a>
             </motion.div>

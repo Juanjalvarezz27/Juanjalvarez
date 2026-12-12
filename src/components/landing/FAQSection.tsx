@@ -76,10 +76,12 @@ function WhatsAppIcon({ className = 'w-4 h-4' }: { className?: string }) {
 // Burbuja conversacional de respuesta con avatar JA y efecto de escritura
 function AnswerBubble({ 
   text, 
-  shouldReduceMotion 
+  shouldReduceMotion,
+  typingAriaLabel,
 }: { 
   text: string; 
   shouldReduceMotion: boolean | null;
+  typingAriaLabel: string;
 }) {
   const [isTyping, setIsTyping] = useState(!shouldReduceMotion);
 
@@ -105,7 +107,7 @@ function AnswerBubble({
       {/* Burbuja de respuesta */}
       <div className="bg-white/[0.08] border border-line-dark text-white/85 px-4 py-3 rounded-2xl rounded-tl-xs text-[15px] leading-relaxed flex-1">
         {isTyping && !shouldReduceMotion ? (
-          <div className="inline-flex items-center gap-1.5 py-1" aria-label="Escribiendo respuesta">
+          <div className="inline-flex items-center gap-1.5 py-1" aria-label={typingAriaLabel}>
             <span className="w-1.5 h-1.5 rounded-full bg-white/70 animate-pulse" />
             <span className="w-1.5 h-1.5 rounded-full bg-white/70 animate-pulse delay-150" />
             <span className="w-1.5 h-1.5 rounded-full bg-white/70 animate-pulse delay-300" />
@@ -134,6 +136,7 @@ function FAQAccordionCard({
   buttonRef,
   onKeyDown,
   shouldReduceMotion,
+  typingAriaLabel,
 }: {
   item: {
     q: string;
@@ -147,6 +150,7 @@ function FAQAccordionCard({
   buttonRef: (el: HTMLButtonElement | null) => void;
   onKeyDown: (e: React.KeyboardEvent<HTMLButtonElement>) => void;
   shouldReduceMotion: boolean | null;
+  typingAriaLabel: string;
 }) {
   return (
     <div
@@ -230,7 +234,8 @@ function FAQAccordionCard({
               {/* Burbuja del asistente JA con respuesta directa */}
               <AnswerBubble 
                 text={item.a} 
-                shouldReduceMotion={shouldReduceMotion} 
+                shouldReduceMotion={shouldReduceMotion}
+                typingAriaLabel={typingAriaLabel}
               />
             </div>
           </motion.div>
@@ -340,8 +345,9 @@ function ContactCard({
 
 // Sección de preguntas frecuentes con layout en 2 columnas, acordeón conversacional y JSON-LD
 export default function FAQSection() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const faq = t.single_page.faq_section;
+  const typingAriaLabel = lang === 'es' ? 'Escribiendo respuesta' : 'Typing answer';
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const shouldReduceMotion = useReducedMotion();
@@ -428,6 +434,7 @@ export default function FAQSection() {
                   }}
                   onKeyDown={(e) => handleKeyDown(e, idx)}
                   shouldReduceMotion={shouldReduceMotion}
+                  typingAriaLabel={typingAriaLabel}
                 />
               </Reveal>
             ))}

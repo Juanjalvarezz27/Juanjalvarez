@@ -214,7 +214,7 @@ export default function Header() {
             <button
               onClick={toggleLanguage}
               className="h-9 px-2.5 rounded-full text-[11px] font-mono font-semibold text-ink bg-black/[0.04] border border-black/[0.06] cursor-pointer flex items-center justify-center"
-              title="Cambiar idioma"
+              title={lang === 'es' ? 'Switch to English' : 'Cambiar a Español'}
             >
               {lang === 'es' ? 'EN' : 'ES'}
             </button>
@@ -225,7 +225,7 @@ export default function Header() {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu"
               className="w-11 h-11 rounded-full flex items-center justify-center text-ink bg-black/[0.04] hover:bg-black/[0.08] active:bg-black/[0.12] border border-black/[0.06] transition-colors cursor-pointer"
-              aria-label="Abrir menú de navegación"
+              aria-label={lang === 'es' ? 'Abrir menú de navegación' : 'Open navigation menu'}
             >
               <Menu size={20} />
             </button>
@@ -239,7 +239,7 @@ export default function Header() {
           id="mobile-menu"
           role="dialog"
           aria-modal="true"
-          aria-label="Menú de navegación principal"
+          aria-label={lang === 'es' ? 'Menú de navegación principal' : 'Main navigation menu'}
           className="fixed inset-0 z-[100] bg-ink text-white flex flex-col justify-between p-6 sm:p-10 h-[100dvh] min-h-[100dvh] pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))] animate-fade-up overflow-y-auto"
         >
           {/* Header del menú móvil */}
@@ -267,7 +267,7 @@ export default function Header() {
                 ref={closeButtonRef}
                 onClick={handleCloseMenu}
                 className="w-11 h-11 rounded-full bg-white/10 text-white hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer"
-                aria-label="Cerrar menú"
+                aria-label={lang === 'es' ? 'Cerrar menú' : 'Close menu'}
               >
                 <X size={22} />
               </button>

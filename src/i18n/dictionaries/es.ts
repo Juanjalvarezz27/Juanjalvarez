@@ -594,6 +594,24 @@ export const es = {
     footer_new: {
       copyright: "© 2026 Juan Álvarez · Trujillo, Venezuela"
     },
+    hero_section: {
+      role_location: "Ingeniero full-stack · Trujillo, VE",
+      available_badge: "Disponible para proyectos",
+      headline_line1: "Sistemas reales.",
+      headline_line2: "Negocios",
+      headline_line3: "autónomos.",
+      subtitle: "Desarrollo software de gestión a medida, plataformas web de alta conversión y automatizaciones que te devuelven el control operativo de tu negocio.",
+      cta_start: "Iniciar proyecto",
+      cta_projects: "Ver proyectos",
+      whatsapp_msg: "Hola Juan, vi tu portafolio y quiero cotizar un proyecto.",
+      skip_to_content: "Saltar al contenido principal",
+      scene_3d: {
+        orders: "Pedidos",
+        reports: "Reportes",
+        running: "Operando",
+        auto: "Automático"
+      }
+    },
     footer_text: "Juan Álvarez • Ingeniero Full-Stack & Soluciones Tech • Trujillo, Venezuela"
   }
 };

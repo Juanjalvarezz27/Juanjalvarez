@@ -150,6 +150,95 @@ export const PROJECTS_DATA: Record<string, {
       ]
     }
   },
+  prosalud: {
+    slug: 'prosalud',
+    category: 'sistemas',
+    year: '2026',
+    featured: true,
+    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma'],
+    image: '/prosalud/Screenshot_6.png',
+    images: [
+      '/prosalud/Screenshot_6.png',
+      '/prosalud/Screenshot_3.png',
+      '/prosalud/Screenshot_5.png',
+      '/prosalud/Screenshot_1.png',
+      '/prosalud/Screenshot_4.png',
+      '/prosalud/Screenshot_2.png',
+    ],
+    url: '',
+    es: {
+      name: 'PROSALUD',
+      oneLiner: 'Sistema de gestión comercial y cobranza para distribuidoras de insumos médicos: cotizaciones, notas de entrega, tasa BCV y control de pagos multimoneda.',
+      problem: 'El manejo manual de cotizaciones, notas de entrega y cuentas por cobrar multimoneda generaba errores de cálculo cambiario, retrasos en facturación y pérdida de seguimiento en saldos vencidos.',
+      solution: 'Plataforma web comercial con conversión de cotizaciones a notas de entrega en un clic, sincronización automática de tasa BCV, carga masiva desde Excel y auditoría completa de cobranza.',
+      result: '',
+      benefits: ['Cotizaciones y notas', 'Tasa BCV sincronizada', 'Cobranza multimoneda', 'Roles y auditoría'],
+      reasons: [
+        'Cotiza y convierte en 1 clic: pasa presupuestos a notas de entrega sin recapturar datos.',
+        'Tasa BCV sincronizada: actualización automática con respaldo manual y cálculo exacto en Bs.',
+        'Cobranza multimoneda blindada: abonos en efectivo USD, transferencia o pago móvil sin sobrepagos.',
+        'Cero cuentas por cobrar olvidadas: alertas automáticas de vencimiento a 10 días y saldos pendientes.',
+        'Catálogo masivo desde Excel: actualiza cientos de reactivos, divisas y precios referenciales al instante.',
+        'Descuentos controlados por regla: aplica descuentos por línea o globales con respaldo de montos históricos.',
+        'Roles y auditoría de caja: accesos diferenciados y trazabilidad total de cobros y anulaciones.',
+        'Historial por cliente al instante: consulta RIF, documentos emitidos y estado de cuenta desde cualquier equipo.',
+      ],
+      businessBenefits: [
+        {
+          title: 'Cotiza y convierte en 1 clic',
+          desc: 'Pasa presupuestos a notas de entrega sin recapturar datos y con doble totalización automática en divisas y bolívares.',
+        },
+        {
+          title: 'Tasa BCV y cobranza multimoneda',
+          desc: 'Actualización automática con respaldo manual y registro de abonos en efectivo USD, transferencia o pago móvil sin sobrepagos.',
+        },
+        {
+          title: 'Cero cuentas por cobrar olvidadas',
+          desc: 'Alertas automáticas de vencimiento a 10 días, saldos pendientes e historial completo por RIF al instante.',
+        },
+        {
+          title: 'Catálogo Excel y auditoría total',
+          desc: 'Actualización masiva de reactivos y precios referenciales, reglas de descuento y trazabilidad completa por rol.',
+        },
+      ],
+    },
+    en: {
+      name: 'PROSALUD',
+      oneLiner: 'Commercial management and collections system for medical supply distributors: quotes, delivery notes, BCV rate sync, and multi-currency payment control.',
+      problem: 'Manual handling of quotes, delivery notes, and multi-currency receivables caused exchange-rate math errors, billing delays, and missed follow-ups on overdue balances.',
+      solution: 'Custom commercial web platform featuring one-click quote-to-delivery conversion, automated BCV exchange rate sync, bulk Excel catalog imports, and audited multi-currency collections.',
+      result: '',
+      benefits: ['Quotes & delivery notes', 'Synced BCV rate', 'Multi-currency collections', 'Roles & cash audit'],
+      reasons: [
+        'Quote and convert in 1 click: turn estimates into delivery notes without re-entering data.',
+        'Synced BCV exchange rate: automatic updates with manual fallback and exact local currency math.',
+        'Watertight multi-currency collections: register USD cash, transfers, or mobile payments with zero overpayments.',
+        'Zero forgotten receivables: automatic 10-day due date alerts and pending balance tracking.',
+        'Bulk Excel catalog import: update hundreds of reagents, USD prices, and reference rates in seconds.',
+        'Rule-controlled discounts: apply line-item or global discounts with preserved historical pricing.',
+        'Roles and cash audit trail: tiered access permissions and full traceability for payments and voids.',
+        'Instant client history: look up tax IDs (RIF), issued documents, and account statements from any device.',
+      ],
+      businessBenefits: [
+        {
+          title: 'Quote and convert in 1 click',
+          desc: 'Turn estimates into delivery notes without re-entering data and with automatic dual-currency totals.',
+        },
+        {
+          title: 'BCV rate & multi-currency collections',
+          desc: 'Automated exchange sync with manual fallback and payment tracking across USD cash, transfers, and mobile payments without overpayments.',
+        },
+        {
+          title: 'Zero forgotten receivables',
+          desc: 'Automatic 10-day due alerts, pending balance tracking, and instant client account history by tax ID.',
+        },
+        {
+          title: 'Excel catalog & full cash audit',
+          desc: 'Bulk updates for reagents and reference pricing, rule-based discounts, and full role-based traceability.',
+        },
+      ],
+    }
+  },
   rubens: {
     slug: 'rubens',
     category: 'sistemas',

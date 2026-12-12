@@ -8,11 +8,15 @@ import { SITE_CONFIG, getWhatsAppUrl } from '../../config/site';
 
 // Sección final de contacto (#contacto) con estela, atajos directos y copia de correo
 export default function ContactSection() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const cs = t.single_page.contact_section;
   const [copied, setCopied] = useState(false);
 
-  const defaultWhatsAppUrl = getWhatsAppUrl('Hola Juan, quiero conversar sobre un proyecto.');
+  const defaultWhatsAppUrl = getWhatsAppUrl(
+    lang === 'es'
+      ? 'Hola Juan, quiero conversar sobre un proyecto.'
+      : 'Hi Juan, I want to talk about a project.'
+  );
 
   const handleCopyEmail = async () => {
     try {
@@ -102,7 +106,7 @@ export default function ContactSection() {
                 type="button"
                 onClick={handleCopyEmail}
                 className="h-16 px-7 rounded-full border border-white/20 hover:border-white bg-transparent hover:bg-white/5 text-white font-sans font-medium text-base flex items-center justify-center gap-3 transition-all duration-200 cursor-pointer select-none min-h-[44px]"
-                aria-label="Copiar dirección de correo electrónico al portapapeles"
+                aria-label={lang === 'es' ? 'Copiar dirección de correo electrónico al portapapeles' : 'Copy email address to clipboard'}
               >
                 {copied ? (
                   <>

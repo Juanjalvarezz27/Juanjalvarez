@@ -237,14 +237,14 @@ export default function ServicesSection() {
         {/* CONTROLES DE NAVEGACIÓN Y PROGRESO CINÉTICO EXCLUSIVO PARA MÓVIL (<768px) */}
         <div className="flex md:hidden items-center justify-between mt-4 px-2 select-none">
           {/* Puntos interactivos con hit-box accesible de 44px */}
-          <div className="flex items-center gap-1" role="tablist" aria-label="Navegar tarjetas de servicio">
+          <div className="flex items-center gap-1" role="tablist" aria-label={lang === 'es' ? 'Navegar tarjetas de servicio' : 'Browse service cards'}>
             {serv.cards.map((card, idx) => (
               <button
                 key={card.id}
                 type="button"
                 role="tab"
                 aria-selected={activeCard === idx}
-                aria-label={`Ver servicio ${idx + 1}: ${card.title}`}
+                aria-label={lang === 'es' ? `Ver servicio ${idx + 1}: ${card.title}` : `View service ${idx + 1}: ${card.title}`}
                 onClick={() => scrollToCard(idx)}
                 className="p-3 flex items-center justify-center cursor-pointer"
               >

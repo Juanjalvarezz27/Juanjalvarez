@@ -3,6 +3,7 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'motion/react';
 import { StarBullet } from '../ui';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 interface HeroSystem3DProps {
   className?: string;
@@ -14,6 +15,8 @@ export default function HeroSystem3D({
   className = '',
   isMobile = false,
 }: HeroSystem3DProps) {
+  const { t } = useLanguage();
+  const s3d = t.single_page.hero_section.scene_3d;
   const containerRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
   const [isInView, setIsInView] = useState(true);
@@ -90,8 +93,8 @@ export default function HeroSystem3D({
 
   // Exactamente 2 chips flotantes perimetrales
   const floatingChips = [
-    { label: 'Pedidos', right: 15, top: 75, z: 95, duration: 6.2, initialOffset: 5 },
-    { label: 'Reportes', right: 25, bottom: 75, z: 150, duration: 6.8, initialOffset: -5 },
+    { label: s3d.orders, right: 15, top: 75, z: 95, duration: 6.2, initialOffset: 5 },
+    { label: s3d.reports, right: 25, bottom: 75, z: 150, duration: 6.8, initialOffset: -5 },
   ];
 
   return (
@@ -291,7 +294,7 @@ export default function HeroSystem3D({
               <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span className="font-mono text-[9px] font-semibold text-emerald-700">
-                  Operando
+                  {s3d.running}
                 </span>
               </div>
             </div>
@@ -364,7 +367,7 @@ export default function HeroSystem3D({
             {/* Interruptor toggle "Automático" encendido en accent */}
             <div className="flex items-center justify-between p-2 rounded-xl bg-white border border-line/60 shadow-2xs">
               <span className="font-sans text-xs font-semibold text-ink">
-                Automático
+                {s3d.auto}
               </span>
               <div className="w-8 h-4.5 rounded-full bg-accent p-0.5 flex items-center justify-end shadow-xs">
                 <div className="w-3.5 h-3.5 rounded-full bg-white shadow-xs" />
